@@ -32,7 +32,7 @@ class PathTests(unittest.TestCase):
     def test_stage_separation(self):
         paths = [PATHS.raw_ami, PATHS.raw_network, PATHS.raw_resstock, PATHS.matching,
                  PATHS.released, PATHS.ami, PATHS.resstock, PATHS.selection,
-                 PATHS.node_loads, PATHS.models, PATHS.resources,
+                 PATHS.node_loads, PATHS.meter_loads, PATHS.models, PATHS.resources,
                  PATHS.diagnostics, PATHS.metadata, PATHS.postprocess, PATHS.logs]
         self.assertEqual(len(paths), len(set(paths)))
         self.assertTrue(all(p.is_relative_to(PATHS.root) for p in paths))
@@ -42,6 +42,7 @@ class PathTests(unittest.TestCase):
             paths = ProjectPaths(Path(directory))
             paths.ensure_output_dirs()
             self.assertTrue(paths.node_loads.is_dir())
+            self.assertTrue(paths.meter_loads.is_dir())
             self.assertTrue(paths.postprocess.is_dir())
             self.assertFalse(paths.raw_ami.exists())
             self.assertFalse(paths.matching.exists())

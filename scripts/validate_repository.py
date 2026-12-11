@@ -23,6 +23,7 @@ NOTEBOOKS = [
     "2_resstock_models_df_run.ipynb",
     "3_resstock_load_table_build.ipynb",
     "4_resstock_aggregation.ipynb",
+    "4.1_up04_adoption.ipynb",
     "5_postprocess_visualize.ipynb",
 ]
 

@@ -67,6 +67,10 @@ class ProjectPaths:
         return self.root / "data/processed/node_loads"
 
     @property
+    def meter_loads(self) -> Path:
+        return self.root / "data/processed/meter_loads"
+
+    @property
     def models(self) -> Path:
         return self.root / "models"
 
@@ -93,7 +97,7 @@ class ProjectPaths:
     def ensure_output_dirs(self) -> None:
         """Create generated destinations, never fabricate missing raw inputs."""
         for path in (self.ami, self.resstock, self.selection, self.node_loads,
-                     self.models, self.diagnostics, self.metadata,
+                     self.meter_loads, self.models, self.diagnostics, self.metadata,
                      self.postprocess, self.logs, self.released):
             path.mkdir(parents=True, exist_ok=True)
 

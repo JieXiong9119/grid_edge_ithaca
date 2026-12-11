@@ -52,6 +52,7 @@ Set overrides **before starting the kernel**. Open notebooks from [notebooks/](n
 | 2 | [notebooks/2_resstock_models_df_run.ipynb](notebooks/2_resstock_models_df_run.ipynb) | Original models + IDs + external 2025 measures → rebuilt baseline, rebuilt upgrade 4 and demand-flex runs |
 | 3 | [notebooks/3_resstock_load_table_build.ipynb](notebooks/3_resstock_load_table_build.ipynb) | Finished rebuilt runs + match report → scenario load tables with serialized `meter_ids`, reverse building–meter map |
 | 4 | [notebooks/4_resstock_aggregation.ipynb](notebooks/4_resstock_aggregation.ipynb) | Scenario tables + match report + AMI map/meter-wide table → residential node loads, separate AMI fallback and traceability reports |
+| 4.1 | [notebooks/4.1_up04_adoption.ipynb](notebooks/4.1_up04_adoption.ipynb) (optional) | Saved outputs of 0, 3, 4 → upgrade 4 partial-adoption (e.g. 25/50/75 %) meter and node loads by mixing baseline/up04 meter profiles; no simulations |
 | 5 | [notebooks/5_postprocess_visualize.ipynb](notebooks/5_postprocess_visualize.ipynb) | Combined residential node loads → system/node energy and peak-demand CSV summaries and PNG figures |
 
 ### Selections to review before regeneration
