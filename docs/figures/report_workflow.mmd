@@ -1,0 +1,14 @@
+%% Editable graph source for Figure 1 in report.md.
+flowchart TD
+    A["Utility AMI and meter-to-transformer reference"] --> B["Prepare measured loads, gap diagnostics, and meter map"]
+    C["Regional ResStock models and actual 2024 Ithaca weather"] --> D["Original baseline building simulations"]
+    B -->|Cleaned residential AMI| E["External AMI-ResStock matching"]
+    D -->|Baseline profiles| E
+    C --> F["Rebuild and simulate baseline, Upgrade 4, and Upgrade 4 + DF"]
+    E -->|Fixed building-to-meter assignments| G["Assign scenario profiles to residential meters"]
+    F --> G
+    G --> H["Aggregate residential loads to 146 transformer nodes"]
+    B -->|AMI fallback and transformer weights| H
+    H --> I["Compare energy, peaks, coincidence, and rebound"]
+    H -.->|Residential scenario profiles| J["OpenDSS load allocation and power flow: Section 2.6"]
+    B -.->|Unchanged non-residential profiles| J
